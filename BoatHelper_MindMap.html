@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoatHelper – Project Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #0A66C2;
+    --blue-lt: #3B8FE8;
+    --blue-dk: #064A8F;
+    --navy:    #0D1B2A;
+    --teal:    #0E7490;
+    --green:   #15803D;
+    --amber:   #B45309;
+    --purple:  #6D28D9;
+    --rose:    #BE185D;
+    --slate:   #334155;
+    --muted:   #64748B;
+    --line:    #CBD5E1;
+    --bg:      #F1F7FE;
+    --white:   #FFFFFF;
+    --card-shadow: 0 2px 12px rgba(10,102,194,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 28px 48px 22px;
+    display: flex; align-items: center; gap: 20px;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 3px solid var(--blue);
+  }
+  .logo {
+    width: 44px; height: 44px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: #fff; font-weight: 400;
+  }
+  header h1 span { color: var(--blue-lt); }
+  .header-tag {
+    margin-left: auto;
+    background: rgba(59,143,232,0.18);
+    color: var(--blue-lt);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 5px 14px; border-radius: 20px; text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1140px; margin: 0 auto; padding: 40px 32px 80px; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 36px;
+    background: var(--white);
+    padding: 16px 20px; border-radius: 14px;
+    box-shadow: var(--card-shadow);
+  }
+  .legend-title { width: 100%; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .leg-item { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--slate); }
+  .leg-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* ── SECTION BLOCK ── */
+  .section {
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: rgba(10,102,194,0.04); }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+  }
+  .section-subtitle {
+    font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 400;
+  }
+  .section-chevron {
+    margin-left: auto; font-size: 14px; color: var(--muted);
+    transition: transform 0.25s;
+  }
+  .section.open .section-chevron { transform: rotate(180deg); }
+  .section-body {
+    display: none;
+    padding: 0 22px 20px;
+    border-top: 1px solid #EFF4FB;
+  }
+  .section.open .section-body { display: block; }
+
+  /* ── SUBSECTIONS ── */
+  .subsection { margin-top: 16px; }
+  .sub-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sub-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--line);
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .card {
+    background: #F8FAFD;
+    border: 1.5px solid #E2EBF6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(10,102,194,0.12);
+    border-color: var(--blue-lt);
+  }
+  .card-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 5px;
+  }
+  .card-value { font-size: 13px; font-weight: 500; color: var(--slate); line-height: 1.5; }
+  .card-note { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* ── USE CASE LIST ── */
+  .uc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .uc-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 14px;
+    background: #F8FAFD;
+    border-radius: 10px;
+    border-left: 3.5px solid var(--blue);
+    font-size: 13px; line-height: 1.5; color: var(--slate);
+    transition: background 0.15s;
+  }
+  .uc-item:hover { background: #EEF5FD; }
+  .uc-num {
+    font-size: 11px; font-weight: 700; color: var(--white);
+    background: var(--blue);
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .uc-item.excluded { border-left-color: #94A3B8; opacity: 0.7; }
+  .uc-item.excluded .uc-num { background: #94A3B8; }
+  .uc-item.future { border-left-color: var(--amber); }
+  .uc-item.future .uc-num { background: var(--amber); }
+
+  /* ── STATUS FLOW ── */
+  .status-flow {
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .status-node {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 12px; font-weight: 700;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .status-arrow {
+    font-size: 18px; color: var(--muted); padding: 0 6px;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #EFF7FF 0%, #F5F0FF 100%);
+    border: 1.5px solid #C7DFFE;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px; color: var(--slate); line-height: 1.6;
+    margin-top: 10px;
+  }
+  .highlight strong { color: var(--navy); }
+
+  /* ── TAG CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .chip {
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    background: var(--bg); color: var(--slate);
+    border: 1.5px solid var(--line);
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .data-table th {
+    background: var(--navy); color: var(--white);
+    padding: 9px 12px; text-align: left; font-weight: 600;
+  }
+  .data-table th:first-child { border-radius: 8px 0 0 0; }
+  .data-table th:last-child  { border-radius: 0 8px 0 0; }
+  .data-table td {
+    padding: 8px 12px; border-bottom: 1px solid #EFF4FB;
+    color: var(--slate); line-height: 1.4; vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: #F8FAFD; }
+  .data-table tr:hover td { background: #EEF5FD; }
+
+  /* ── COLOUR SWATCHES ── */
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .swatch { text-align: center; }
+  .swatch-box {
+    width: 64px; height: 44px; border-radius: 8px;
+    border: 1.5px solid rgba(0,0,0,0.08);
+    margin-bottom: 5px;
+  }
+  .swatch-name { font-size: 10px; font-weight: 600; color: var(--slate); }
+  .swatch-hex  { font-size: 9.5px; color: var(--muted); font-family: monospace; }
+
+  /* ── PRINT ── */
+  @media print {
+    header { position: static; }
+    .section-body { display: block !important; }
+    .section-chevron { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚓</div>
+  <div>
+    <h1><span>BoatHelper</span> — Project Mind Map</h1>
+    <div style="font-size:11px;color:#8BA9C8;margin-top:3px;">DigitalMind · UX/UI Prototype · BoatHelperApp</div>
+  </div>
+  <div class="header-tag">Interactive Overview</div>
+</header>
+
+<div class="page">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-title">Legend</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div> Core Use Case (Appendix B)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#94A3B8"></div> Excluded – Phase 2 (Appendix D)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div> Future Ideas (Appendix E)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> Data / System</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--purple)"></div> Design</div>
+    <div style="margin-left:auto;font-size:11px;color:var(--muted);">Click any section header to expand / collapse</div>
+  </div>
+
+  <!-- ── 1. PLATFORM OVERVIEW ── -->
+  <div class="section open" id="s1">
+    <div class="section-header" onclick="toggle('s1')">
+      <div class="section-icon" style="background:#EFF7FF;">🚢</div>
+      <div>
+        <div class="section-title">Platform Overview</div>
+        <div class="section-subtitle">What BoatHelper is and why it exists</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div>
+          <div class="sub-title">Purpose</div>
+          <div class="highlight">
+            <strong>BoatHelper</strong> is a marketplace platform connecting <strong>boat owners</strong> with skilled <strong>professionals (craftsmen)</strong> for repairs and maintenance. It solves the real-world problem of finding reliable, vetted workers for specialised boat work — all from a single mobile app.
+          </div>
+        </div>
+        <div>
+          <div class="sub-title">Monetisation</div>
+          <div class="highlight">
+            <strong>10% commission</strong> on every completed task. BoatOwner's credit card is charged on approval. Platform keeps 10% → craftsman receives <strong>90%</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">System Architecture — 3 Components</div>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label" style="color:var(--blue)">BoatHelperApp ✅</div>
+            <div class="card-value">Native mobile app for BoatOwners</div>
+            <div class="card-note">Current prototype scope — 101 screens, 11 flows</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--muted)">BoatHelperCraftsmanApp</div>
+            <div class="card-value">Native mobile app for BoatCraftsmen</div>
+            <div class="card-note">Phase 2 — not in current scope</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--muted)">BoatHelperAdminSystem</div>
+            <div class="card-value">Web admin panel for platform owners</div>
+            <div class="card-note">Phase 2 — not in current scope</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">User Roles</div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-label" style="color:var(--blue)">🚤 BoatOwner</div>
+            <div class="card-value">Owns a boat, posts tasks, reviews bids, approves work, pays via app.</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--teal)">🔧 BoatCraftsman</div>
+            <div class="card-value">Offers services — painters, mechanics, electricians, semi-skilled workers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. TASK BIDDING SYSTEM ── -->
+  <div class="section open" id="s2">
+    <div class="section-header" onclick="toggle('s2')">
+      <div class="section-icon" style="background:#F0FDF4;">📋</div>
+      <div>
+        <div class="section-title">Task Bidding System</div>
+        <div class="section-subtitle">How tasks flow from post to payment</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="sub-title">Task Status Lifecycle</div>
+      <div class="status-flow">
+        <div class="status-node" style="background:var(--blue)">1. OPEN</div>
+        <div class="status-arrow">→</div>
+        <div class="status-node" style="background:var(--teal)">2. AGREEMENT MADE</div>
+        <div class="status-arrow">→</div>
+        <div class="status-node" style="background:var(--amber)">3. IN PROGRESS</div>
+        <div class="status-arrow">→</div>
+        <div class="status-node" style="background:var(--green)">4. DONE</div>
+      </div>
+      <div class="chips" style="margin-top:12px;">
+        <div class="chip">BoatOwner creates task → <b>Open</b></div>
+        <div class="chip">BoatOwner selects craftsman → <b>Agreement Made</b></div>
+        <div class="chip">Craftsman starts work → <b>In Progress</b></div>
+        <div class="chip">BoatOwner approves → <b>Done</b></div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">Bidding Flow</div>
+        <div class="card-grid">
+          <div class="card"><div class="card-label" style="color:var(--blue)">Step 1</div><div class="card-value">BoatOwner posts task — NO budget specified</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Step 2</div><div class="card-value">Craftsmen submit offers — price + written proposal</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Step 3</div><div class="card-value">BoatOwner reviews offers + price statistics</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Step 4</div><div class="card-value">BoatOwner chats with craftsmen, selects one</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Step 5</div><div class="card-value">Work completed, BoatOwner approves, payment charged</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Step 6</div><div class="card-value">10% commission kept → 90% paid to craftsman</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3. CORE USE CASES ── -->
+  <div class="section open" id="s3">
+    <div class="section-header" onclick="toggle('s3')">
+      <div class="section-icon" style="background:#EFF7FF;">✅</div>
+      <div>
+        <div class="section-title">Core Use Cases — Appendix B</div>
+        <div class="section-subtitle">16 use cases REQUIRED in the prototype</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="sub-title">Prototype Use Cases (Include All)</div>
+      <ul class="uc-list">
+        <li class="uc-item"><div class="uc-num">1</div><div>Add and manage <strong>multiple boats</strong> in profile — create tasks per boat</div></li>
+        <li class="uc-item"><div class="uc-num">2</div><div><strong>Publish a Task</strong> — status becomes "Open" on creation</div></li>
+        <li class="uc-item"><div class="uc-num">3</div><div><strong>View offers</strong> on Open Tasks — see full offer details</div></li>
+        <li class="uc-item"><div class="uc-num">4</div><div>View <strong>BoatCraftsman profile</strong> from a submitted offer</div></li>
+        <li class="uc-item"><div class="uc-num">5</div><div><strong>Price statistics</strong> per task category — monthly avg, 12-month history, $ no decimals</div></li>
+        <li class="uc-item"><div class="uc-num">6</div><div><strong>Chat</strong> with craftsmen who submitted offers — 1-to-1 per craftsman</div></li>
+        <li class="uc-item"><div class="uc-num">7</div><div><strong>Select craftsman & approve offer</strong> — status → "AgreementMade"</div></li>
+        <li class="uc-item"><div class="uc-num">8</div><div><strong>Mark task as completed</strong> — initiates craftsman payout</div></li>
+        <li class="uc-item"><div class="uc-num">9</div><div>Leave a <strong>Review</strong> of craftsman after task — rating 1–5 + optional comment</div></li>
+        <li class="uc-item"><div class="uc-num">10</div><div>View <strong>completed Task history</strong> — all tasks with status "Done"</div></li>
+        <li class="uc-item"><div class="uc-num">11</div><div>View <strong>other BoatOwner profiles</strong> — boats, reviews, tasks done</div></li>
+        <li class="uc-item"><div class="uc-num">12</div><div><strong>Edit own profile</strong> — name, email, phone, picture, description, boats</div></li>
+        <li class="uc-item"><div class="uc-num">13</div><div><strong>Quick overview</strong> of all historically completed tasks by all BoatOwners</div></li>
+        <li class="uc-item"><div class="uc-num">14</div><div>View <strong>craftsman profile</strong> from a completed task</div></li>
+        <li class="uc-item"><div class="uc-num">15</div><div>View any <strong>BoatCraftsman profile</strong> — contact info only visible if agreement exists</div></li>
+        <li class="uc-item"><div class="uc-num">16</div><div>See count of <strong>active Open tasks</strong> — real-time market activity</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 4. EXCLUDED USE CASES ── -->
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggle('s4')">
+      <div class="section-icon" style="background:#F8FAFC;">🚫</div>
+      <div>
+        <div class="section-title">Excluded Use Cases — Appendix D</div>
+        <div class="section-subtitle">Basic app functionality — NOT in this prototype</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <ul class="uc-list">
+        <li class="uc-item excluded"><div class="uc-num">1</div><div>Register in the app</div></li>
+        <li class="uc-item excluded"><div class="uc-num">2</div><div>Delete profile and remove personal data</div></li>
+        <li class="uc-item excluded"><div class="uc-num">3</div><div>Log in to the app</div></li>
+        <li class="uc-item excluded"><div class="uc-num">4</div><div>Log out of the app</div></li>
+        <li class="uc-item excluded"><div class="uc-num">5</div><div>Reset password via "Forgot Password" flow</div></li>
+        <li class="uc-item excluded"><div class="uc-num">6</div><div>Specify app language</div></li>
+        <li class="uc-item excluded"><div class="uc-num">7</div><div>View Terms & Conditions and Privacy Policy</div></li>
+        <li class="uc-item excluded"><div class="uc-num">8</div><div>Enable two-factor authentication</div></li>
+        <li class="uc-item excluded"><div class="uc-num">9</div><div>Add / update / remove credit card in wallet</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 5. FUTURE IDEAS ── -->
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggle('s5')">
+      <div class="section-icon" style="background:#FFFBEB;">💡</div>
+      <div>
+        <div class="section-title">Future Ideas — Appendix E</div>
+        <div class="section-subtitle">Do NOT include in prototype — ideas for later phases</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <ul class="uc-list">
+        <li class="uc-item future"><div class="uc-num">1</div><div>Cancel a Task before any craftsman accepts it</div></li>
+        <li class="uc-item future"><div class="uc-num">2</div><div>Save favourite BoatCraftsmen for easy future invitations</div></li>
+        <li class="uc-item future"><div class="uc-num">3</div><div>Contact BoatHelper support via in-app message during a task</div></li>
+        <li class="uc-item future"><div class="uc-num">4</div><div>View average response time of craftsmen when assigning tasks</div></li>
+        <li class="uc-item future"><div class="uc-num">5</div><div>Manage push notifications — control which updates to receive</div></li>
+        <li class="uc-item future"><div class="uc-num">6</div><div>Block a craftsman from contacting you or bidding on your tasks</div></li>
+        <li class="uc-item future"><div class="uc-num">7</div><div>Report a craftsman for a false or misleading review</div></li>
+        <li class="uc-item future"><div class="uc-num">8</div><div>Contact BoatHelper support team directly from app settings</div></li>
+        <li class="uc-item future"><div class="uc-num">9</div><div>Access help/FAQ section in settings with contact options</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 6. DATA MODEL ── -->
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggle('s6')">
+      <div class="section-icon" style="background:#F0FDF4;">🗄️</div>
+      <div>
+        <div class="section-title">Data Model — Appendix C</div>
+        <div class="section-subtitle">Entities, attributes & business rules</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-title">Task Categories</div>
+      <div class="chips">
+        <div class="chip">🎨 Painting</div>
+        <div class="chip">🪵 Varnishing</div>
+        <div class="chip">⚙️ Engine</div>
+        <div class="chip">⚡ Electricity</div>
+        <div class="chip">📦 Other</div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">BoatTask Fields</div>
+        <table class="data-table">
+          <tr><th>Field</th><th>Details</th></tr>
+          <tr><td><strong>Status</strong></td><td>Open → AgreementMade → InProgress → Done</td></tr>
+          <tr><td><strong>Title</strong></td><td>Name of the task</td></tr>
+          <tr><td><strong>Description</strong></td><td>Full description of work needed</td></tr>
+          <tr><td><strong>Category</strong></td><td>Painting / Varnishing / Engine / Electricity / Other</td></tr>
+          <tr><td><strong>Images (BoatOwner)</strong></td><td>Min 1, max 8 images to illustrate the task</td></tr>
+          <tr><td><strong>Location</strong></td><td>Latitude + Longitude where repair should take place</td></tr>
+          <tr><td><strong>Period</strong></td><td>Start date and end date requested by BoatOwner</td></tr>
+          <tr><td><strong>Submitted Offers</strong></td><td>Multiple offers — each has: price ($ no decimals) + written description</td></tr>
+          <tr><td><strong>Chat</strong></td><td>One chat thread per craftsman who submitted an offer</td></tr>
+          <tr><td><strong>Craftsman</strong></td><td>Selected craftsman who completed the task</td></tr>
+          <tr><td><strong>Price Paid</strong></td><td>Amount BoatOwner paid — $ with no decimals</td></tr>
+          <tr><td><strong>Images (Craftsman)</strong></td><td>Min 3, max 8 completion photos uploaded by craftsman</td></tr>
+          <tr><td><strong>Review (BoatOwner)</strong></td><td>Rating 1–5 (mandatory) + optional comment — from craftsman about owner</td></tr>
+          <tr><td><strong>Review (Craftsman)</strong></td><td>Rating 1–5 (mandatory) + optional comment — from owner about craftsman</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">BoatOwner Profile Fields</div>
+        <div class="card-grid">
+          <div class="card"><div class="card-label" style="color:var(--blue)">First Name</div><div class="card-value">Personal details</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Last Name</div><div class="card-value">Personal details</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Email Address</div><div class="card-value">Contact</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Phone Number</div><div class="card-value">Contact</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Profile Picture</div><div class="card-value">Face must be visible</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Description</div><div class="card-value">Short personal intro / boat experience</div></div>
+          <div class="card"><div class="card-label" style="color:var(--blue)">Boats</div><div class="card-value">One or multiple boats registered</div></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">BoatCraftsman Profile Fields</div>
+        <div class="card-grid">
+          <div class="card"><div class="card-label" style="color:var(--teal)">First / Last Name</div><div class="card-value">Personal details</div></div>
+          <div class="card"><div class="card-label" style="color:var(--teal)">Email + Phone</div><div class="card-value">Only visible to owners with active agreement</div></div>
+          <div class="card"><div class="card-label" style="color:var(--teal)">Profile Picture</div><div class="card-value">Face must be visible</div></div>
+          <div class="card"><div class="card-label" style="color:var(--teal)">Portfolio</div><div class="card-value">Up to 10 images of previous work</div></div>
+          <div class="card"><div class="card-label" style="color:var(--teal)">Categories</div><div class="card-value">Services offered (from task categories)</div></div>
+          <div class="card"><div class="card-label" style="color:var(--teal)">Description</div><div class="card-value">Background, expertise, personality</div></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">BoatData Fields</div>
+        <div class="card-grid">
+          <div class="card"><div class="card-label" style="color:var(--green)">Name</div><div class="card-value">Name of the boat</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Images</div><div class="card-value">Photos of the boat</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Type</div><div class="card-value">Motorboat or Sailboat</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Length</div><div class="card-value">Total length in feet</div></div>
+          <div class="card"><div class="card-label" style="color:var(--green)">Year</div><div class="card-value">Year of manufacture</div></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">Review Rules</div>
+        <div class="highlight">
+          <strong>Rating:</strong> 1–5 scale — mandatory to submit a review.<br>
+          <strong>Comment:</strong> Optional — can submit rating-only, but NOT comment-only.<br>
+          <strong>Average:</strong> Displayed as a number with <strong>one decimal place</strong> — e.g. <em>Rating 4.3</em>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 7. DESIGN GUIDELINES ── -->
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggle('s7')">
+      <div class="section-icon" style="background:#F5F0FF;">🎨</div>
+      <div>
+        <div class="section-title">Design Guidelines</div>
+        <div class="section-subtitle">Visual identity, colour, and design inspiration</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="sub-title">Colour Palette</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-box" style="background:#0A66C2;"></div><div class="swatch-name">Primary Blue</div><div class="swatch-hex">#0A66C2</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#3B8FE8;"></div><div class="swatch-name">Accent Blue</div><div class="swatch-hex">#3B8FE8</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#064A8F;"></div><div class="swatch-name">Dark Blue</div><div class="swatch-hex">#064A8F</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#0D1B2A;"></div><div class="swatch-name">Dark Navy</div><div class="swatch-hex">#0D1B2A</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#E8F4FD; border:1.5px solid #CBD5E1;"></div><div class="swatch-name">Light Tint</div><div class="swatch-hex">#E8F4FD</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#FFFFFF; border:1.5px solid #CBD5E1;"></div><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF</div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">Design Principles</div>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label" style="color:var(--purple)">Inspiration</div>
+            <div class="card-value">Airbnb app — style, layout, visual elements</div>
+            <div class="card-note">Cannot copy directly — get close without copyright violation</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--purple)">Primary Colour</div>
+            <div class="card-value">Blue #0A66C2 — maritime / water identity</div>
+            <div class="card-note">Not Airbnb red — blue replaces it throughout</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--purple)">Font</div>
+            <div class="card-value">Designer's choice — must match Airbnb look & feel</div>
+            <div class="card-note">Clean, modern, readable — aligned with brand tone</div>
+          </div>
+          <div class="card">
+            <div class="card-label" style="color:var(--purple)">Quality Target</div>
+            <div class="card-value">100% pixel-perfect clickable Figma prototype</div>
+            <div class="card-note">High quality, visually appealing, aesthetically refined</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title">Prototype Constraints</div>
+        <div class="highlight">
+          The prototype <strong>assumes the user is already logged in</strong> as a specific BoatOwner. The UX/UI designer must define the BoatOwner's identity and data. When presenting in Figma, the <strong>home screen must be the first screen displayed</strong>.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 8. REVIEW SYSTEM ── -->
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggle('s8')">
+      <div class="section-icon" style="background:#FFF7ED;">⭐</div>
+      <div>
+        <div class="section-title">Two-Way Review System</div>
+        <div class="section-subtitle">Mutual accountability between owners and craftsmen</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label" style="color:var(--blue)">🚤 BoatOwner reviews Craftsman</div>
+          <div class="card-value">After task completion — helps future owners assess quality of craftsman's past work</div>
+        </div>
+        <div class="card">
+          <div class="card-label" style="color:var(--teal)">🔧 Craftsman reviews BoatOwner</div>
+          <div class="card-value">After task paid — helps craftsmen evaluate if an owner is reliable to work with</div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:12px;">
+        ⭐ <strong>Rating:</strong> 1–5 (mandatory) &nbsp;|&nbsp; 💬 <strong>Comment:</strong> Optional &nbsp;|&nbsp; 📊 <strong>Average shown as:</strong> e.g. 4.3 (one decimal)
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
